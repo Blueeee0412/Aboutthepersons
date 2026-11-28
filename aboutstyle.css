@@ -1,8 +1,4 @@
-/* -------------------------------------------------------- */
 /* VARIABLES */
-/* -------------------------------------------------------- */
-
-/* Variables are used like this: var(--text-color) */
 :root {
   /* Background Colors: */
   --background-color: #000000;
@@ -28,10 +24,7 @@
   --sidebar-width: 250px;
 }
 
-/* -------------------------------------------------------- */
-/* BASICS */
-/* -------------------------------------------------------- */
-
+/* defining */
 * {
   box-sizing: border-box;
 }
@@ -51,6 +44,63 @@ body {
   background-image: url("https://sadhost.neocities.org/images/tiles/stars5.gif");
   
 }
+
+::selection {
+  /* (Text highlighted by the user) */
+  background: rgba(0, 0, 0, 0.2);
+}
+
+mark {
+  text-shadow: 1px 1px 4px var(--link-color);
+  background-color: inherit;
+  color: var(--text-color);
+}
+
+/* Links: */
+a {
+  text-decoration: underline;
+}
+
+a,
+a:visited {
+  color: var(--link-color);
+}
+
+a:hover,
+a:focus {
+  color: var(--link-color-hover);
+  text-decoration: none;
+}
+
+/* LAYOUT */
+
+
+.layout {
+  width: 100%;
+  display: grid;
+  grid-gap: var(--margin);
+  grid-template: "header header" auto "leftSidebar main" auto "footer footer" auto / var(--sidebar-width) auto;
+}
+
+main {
+  grid-area: main;
+  overflow-y: auto;
+  padding: var(--padding);
+  background: var(--content-background-color);
+  border: var(--border);
+  border-radius: var(--round-borders);
+}
+
+/* HEADER */
+
+header {
+  grid-area: header;
+  font-size: 1.2em;
+  border: var(--border);
+  border-radius: var(--round-borders);
+  background: var(--content-background-color);
+}
+
 
 ::selection {
   /* (Text highlighted by the user) */
@@ -80,16 +130,12 @@ a:focus {
   text-decoration: none;
 }
 
-/* -------------------------------------------------------- */
 /* LAYOUT */
-/* -------------------------------------------------------- */
-
 .layout {
   width: 100%;
   display: grid;
   grid-gap: var(--margin);
-  grid-template: "header header" auto "leftSidebar main" auto "footer footer" auto / var(--sidebar-width) auto;
-  /* Confused by the grid? Check out my tutorial: https://petrapixel.neocities.org/coding/positioning-tutorial#grid */
+  grid-template: "header header header" auto "leftSidebar main rightSidebar" auto "footer footer footer" auto / var(--sidebar-width) auto var(--sidebar-width);
 }
 
 main {
@@ -101,10 +147,8 @@ main {
   border-radius: var(--round-borders);
 }
 
-/* -------------------------------------------------------- */
-/* HEADER */
-/* -------------------------------------------------------- */
 
+/* HEADER */
 header {
   grid-area: header;
   font-size: 1.2em;
@@ -123,7 +167,103 @@ header {
   font-weight: bold;
 }
 
-.header-image img {
-  width: 100%;
-  height: auto;
+
+/* SIDEBARS */
+aside {
+  grid-area: aside;
+  border: var(--border);
+  border-radius: var(--round-borders);
+  overflow: hidden;
+  background: var(--sidebar-background-color);
+  padding: var(--padding);
+  color: var(--sidebar-text-color);
+}
+
+/* FOOTER */
+footer {
+  grid-area: footer;
+  border: var(--border);
+  border-radius: var(--round-borders);
+  overflow: hidden;
+  font-size: 0.75em;
+  padding: 15px;
+  background: var(--content-background-color);
+  display: flex;
+  justify-content: center;
+}
+
+
+/* NAVIGATION */
+nav {
+  margin-bottom: 3em;
+}
+
+nav ul {
+  margin: 0 -5px;
+  padding: 0;
+  list-style: none;
+  user-select: none;
+}
+
+nav ul li {
+  margin-bottom: 0;
+}
+
+nav > ul li > a,
+nav > ul li > strong {
+  display: inline-block;
+}
+
+nav > ul li > a,
+nav > ul li > details summary,
+nav > ul li > strong {
+  padding: 5px 10px;
+}
+
+
+/* NAVIGATION IN HEADER */
+header nav {
+  margin-bottom: 0;
+}
+
+header nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+}
+
+header nav ul li {
+  position: relative;
+}
+
+header nav ul li:first-child > a {
+  padding-left: 0;
+}
+
+header nav ul li:last-child > a {
+  padding-right: 0;
+}
+
+
+/* COLUMNS: */
+.two-columns {
+  display: flex;
+}
+
+.two-columns > * {
+  flex: 1 1 0;
+  margin: 0;
+}
+
+.two-columns > *:first-child {
+  padding-right: 0.75em;
+}
+
+.two-columns > *:last-child {
+  padding-left: 0.75em;
+}
+
+  .layout {
+    width: 100%;
+    grid-template: "header" auto  "rightSidebar" auto "main" auto "footer" auto / 1fr;
 }
