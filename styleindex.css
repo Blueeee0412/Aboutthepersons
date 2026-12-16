@@ -3,12 +3,13 @@
 /*================================================================================*/
 :root {
   /* BACKGROUND COLOURS */
-  --background-color: #000000;
-  --content-background-color: #000000;
+  --background-color: #add5ed;
+  --content-background-color: #ebf4f9;
   --sidebar-background-color: #000000;
   /* TEXT COLOURS */
   --header-color: #e8e3fd;
-  --text-color: #e8e3fd;
+  --text-color: #263950;
+  --text-outline: #263950;
   --sidebar-text-color: #9bafdd;
   --link-color: #988df3;
   --link-color-hover: #e991e9;
@@ -28,15 +29,14 @@
 /*================================================================================*/
 /*BACKGROUND IMAGE*/
 /*================================================================================*/
-body{
 
-}
+
 /*================================================================================*/
 /* GRID CONTAINER AND SIZING */
 /*================================================================================*/
 /*Grid Container*/
 .Grid{
-    background-image: url(https://dl.backgroundsarchive.net/pub/2/2843v3oxp8524v.jpg);
+    background-color: var(--background-color);
     padding: .7rem;
 }
 .Grid {
@@ -70,6 +70,9 @@ body{
     margin-bottom: 1.5rem;
     margin-left: .5rem;
     margin-right: .5rem;
+    background-image: url(https://foollovers.com/mat/t-frame/frame14-b/back01.gif);
+    height:1.5rem;
+    width: 50rem; 
 }
 /*MainContent Box*/
 .Grid > .main-content {
@@ -129,6 +132,7 @@ body{
   font-style: normal;
   font-size: 6rem;
   transform: rotate(-4deg);
+  text-shadow: -5px -5px 0 var(--text-outline), 1px -1px 0 var(--text-outline),-2px 1px 0 var(--text-outline), 1px 1px 0 var(--text-outline);
 }
 .ta-rise__word {
   margin: 0;
@@ -159,7 +163,12 @@ body{
 /*================================================================================*/
 /*NAVAGATION BAR*/
 /*================================================================================*/
-
+.Navbar-Container {
+    background-color: var(--content-background-color);
+    padding: var(--padding);
+    width: 50rem;
+    color: var(--text-color);
+}
 /*================================================================================*/
 /*MAIN CONTENT*/
 /*================================================================================*/
