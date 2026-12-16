@@ -11,6 +11,9 @@
 
     <!-- CSS STYLE SHEET -->
     <link href="styleindex.css" rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+   <link href="https://fonts.googleapis.com/css2?family=Cherry+Bomb+One&display=swap" rel="stylesheet">
   </head>
 
   <body>
@@ -18,10 +21,11 @@
     <!---------------------------------------------------------------------->
     <!--HEADER-->
     <!---------------------------------------------------------------------->
-    <header class="header">Header
-
+    <header class="header"> 
+      <div class="ta-rise">
+        <h4 class="ta-rise__word" aria-label="Username"><span aria-hidden="true" style="--ta-i: 0">Mu</span><span aria-hidden="true" style="--ta-i: 1">s</span><span aria-hidden="true" style="--ta-i: 2">h</span><span aria-hidden="true" style="--ta-i: 3">To</span><span aria-hidden="true" style="--ta-i: 4">oM</span><span aria-hidden="true" style="--ta-i: 5">uc</span><span aria-hidden="true" style="--ta-i: 6">h</span></h4>
+      </div>
     </header>
-
     <!---------------------------------------------------------------------->
     <!--NAVIGATION BAR-->
     <!---------------------------------------------------------------------->
@@ -32,6 +36,7 @@
     <!---------------------------------------------------------------------->
     <!--MAIN CONTENT-->
     <!---------------------------------------------------------------------->
+  
     <main class="main-content">Main content fits contact on continuous lines and grow to fit the content that is required to be shown while matching the left sidebar
     
     </main>
@@ -42,13 +47,32 @@
     <section class="left-sidebar">Left sidebar fits contact on continuous lines and grow to fit the content that is required to be shown
     
     </section>
-
+  
     <!---------------------------------------------------------------------->
     <!--FOOTER-->
     <!---------------------------------------------------------------------->
     <footer class="footer">footer
 
     </footer>
+    <!---------------------------------------------------------------------->
+    <!--SCRIPT-->
+    <script>
+    document.querySelectorAll('.ta-rise').forEach(function (root) {
+    function play() {
+      root.classList.remove('is-play');
+      void root.offsetWidth;
+      root.classList.add('is-play');
+    }
+    root.classList.add('ta-js');
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) { play(); }
+        });
+      }, { threshold: 0.6 }).observe(root);
+    }
+  });
+  </script>
     <!---------------------------------------------------------------------->
   </div>
   </body>
