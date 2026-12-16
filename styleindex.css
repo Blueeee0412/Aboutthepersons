@@ -77,20 +77,20 @@
 /*MainContent Box*/
 .Grid > .main-content {
     grid-area:main-content;
-    background:#4aa87b;
+    background: var(--content-background-color);
     margin: .5rem;
 }
 /*Left Sidebar*/
 .Grid > .left-sidebar {
     grid-area:left-sidebar;
-    background:#f5d55f;
+    background: var(--content-background-color);
     margin: .5rem;
     height:min-content
 }
 /*Footer*/
 .Grid > .footer {
     grid-area:footer;
-    background:#72c2f1;
+    background: var(--content-background-color);
 }
 
 
