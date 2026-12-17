@@ -1,7 +1,7 @@
 
         :root {
             /* BACKGROUND COLOURS */
-            --background-color: #add5ed;
+            --background-color: #bdaded;
             --content-background-color: #ebf4f9;
             --sidebar-background-color: #000000;
             /*--background-img:*/
@@ -45,6 +45,8 @@
             max-width: 900px;
             margin: 0 auto;
         }
+
+        
 /*============================================================================*/
 /*For links*/
 /*============================================================================*/
@@ -64,14 +66,51 @@
             background-size: 100%;
             }
 
-        
+        .ta-rise {
+            display: grid;
+            justify-items: left;
+            text-align: left;
+            color: var(--header-color);
+            font-family: "Cherry Bomb One", system-ui;
+            font-weight: 900;
+            font-style: normal;
+            font-size: 6rem;
+            transform: rotate(-4deg);
+            translate: 3rem 1.5rem;
+            text-shadow: -5px -5px 0 var(--text-outline), 1px -1px 0 var(--text-outline),-2px 1px 0 var(--text-outline), 1px 1px 0 var(--text-outline);
+        }
+        .ta-rise__word {
+            margin: 0;
+        }
+        /*Title animation*/
+        .ta-rise__word span {
+          display: inline-block;
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+            .ta-rise.ta-js:not(.is-play) {
+            opacity: 0;
+            }
+        }
+        .ta-rise__word span {
+            animation: ta-rise .5s cubic-bezier(.2, .8, .2, 1) both;
+            animation-delay: calc(var(--ta-i) * 100ms);
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .ta-rise__replay {
+            display: none;
+            }
+        }
+        @keyframes ta-rise {
+            from { opacity: 0; transform: translateY(.45em) rotate(45deg); }
+        }
 
 /*============================================================================*/
 /*NAVIGATION BAR*/
 /*============================================================================*/
         #navbar {
             height: 40px;
-            background-color: #13092D;
+            background-color: var(--sidebar-background-color);
                 /* navbar color */
             width: 100%;
             margin-bottom: 10px;
@@ -90,13 +129,13 @@
         }
 
         #navbar li a {
-            color: #ED64F5;
+            color: var(--link-color);
             font-weight: 800;
             text-decoration: none;
         }
 
         #navbar li a:hover {
-            color: #a49cba;
+            color: var(--link-color-hover);
             text-decoration: underline;
         }
 
@@ -112,12 +151,12 @@
             height: 30px;
             padding: 10px;
             font-size: smaller;
-            background-color: #13092D;
+            background-color: var(--sidebar-background-color);
             }
 
 
         aside {
-            background-color: #241445;
+            background-color:var(--sidebar-background-color);
             width: 200px;
             padding: 20px;
             font-size: smaller;
@@ -129,6 +168,51 @@
             border: 1px solid #ED64F5;
             padding: 10px;
         }
+
+        /*Flipping card*/
+        .card {
+  width: 125px;
+  height: 175px;
+  margin: 1rem auto;
+  perspective: 1000px;
+  cursor: pointer;
+}
+
+.card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.6s;
+  transform-style: preserve-3d;
+}
+
+.card:hover .card-inner {
+  transform: rotateY(180deg);
+}
+
+.card-front,
+.card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.5rem;
+}
+
+.card-front {
+  background: white;
+  border: 1px solid #e5e7eb;
+}
+
+.card-back {
+  background: #8b5cf6;
+  color: white;
+  transform: rotateY(180deg);
+}
+
 /*============================================================================*/
 /*CENTER*/
 /*============================================================================*/
@@ -193,5 +277,18 @@
             #navbar ul {
                 flex-wrap: wrap;
                 padding-left:10px;
+            }
+
+            .ta-rise{
+                font-size: 5rem;
+                transform: rotate(-1deg);
+                text-align:center;
+            }
+        }
+        @media only screen and (max-width: 600px) {
+            .ta-rise{
+                font-size: 4.3rem;
+                transform: rotate(-15deg);
+                text-align:center;
             }
         }
